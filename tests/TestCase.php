@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use Firecrawl\Laravel\FirecrawlServiceProvider;
 use Illuminate\Foundation\Application;
 use Revolution\Salvager\Providers\SalvagerServiceProvider;
 
@@ -13,6 +14,7 @@ class TestCase extends \Orchestra\Testbench\TestCase
     {
         return [
             SalvagerServiceProvider::class,
+            FirecrawlServiceProvider::class,
         ];
     }
 
