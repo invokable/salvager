@@ -8,6 +8,8 @@ Version 2 has been reworked as a simple package that depends on Playwright. It o
 
 In addition, version 2.2 now supports the Vercel [agent-browser](https://github.com/vercel-labs/agent-browser).
 
+Version 2.3 adds support for Firecrawl.
+
 ## Requirements
 - PHP >= 8.3
 - Laravel >= 12.x
@@ -96,6 +98,20 @@ AGENT_BROWSER_SOCKET_DIR=/tmp/
 
 I have confirmed that it works with Vercel and Browserbase.
 
+### Firecrawl
+
+[Firecrawl](https://www.firecrawl.dev/referral?rid=J38MMEFB) can be used without installing agent-browser or Chromium. Create a free account and obtain an API key.
+
+Publish `config/firecrawl.php` (Optional)
+
+```shell
+php artisan vendor:publish --provider="Firecrawl\Laravel\FirecrawlServiceProvider"
+```
+
+```dotenv
+FIRECRAWL_API_KEY=fc-your-api-key
+```
+
 ## Usage
 
 ### Playwright
@@ -162,6 +178,30 @@ Salvager::agent(function (AgentBrowser $agent) use (&$url, &$text, &$html) {
 
     // If you are using a cloud provider, it is recommended not to close manually.
     // $agent->close();
+});
+```
+
+### Firecrawl
+
+Since Firecrawl simply makes API calls, it can also be used with Laravel Cloud.
+
+```php
+use Firecrawl\Client\FirecrawlClient;
+use Firecrawl\Models\Document;
+use Firecrawl\Models\ScrapeOptions;
+use Revolution\Salvager\Facades\Salvager;
+
+Salvager::firecrawl(function (FirecrawlClient $firecrawl) use (&$url, &$markdown, &$html) {
+    $doc = $firecrawl->scrape(
+                $url,
+                ScrapeOptions::with(
+                    formats: ['markdown', 'rawHtml'],
+                    waitFor: 5000,
+                )
+            );
+
+    $markdown = $doc->getMarkdown();
+    $html = $doc->getRawHtml();
 });
 ```
 

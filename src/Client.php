@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Revolution\Salvager;
 
+use Firecrawl\Client\FirecrawlClient;
 use Playwright\Browser\BrowserContextInterface;
 use Playwright\Page\Page;
 use Playwright\Playwright;
@@ -48,5 +49,15 @@ class Client implements Factory
         $callback($agent);
 
         rescue(fn () => $agent->close());
+    }
+
+    /**
+     * @param  callable(FirecrawlClient $firecrawl):void  $callback
+     */
+    public function firecrawl(callable $callback): void
+    {
+        $firecrawl = app(FirecrawlClient::class);
+
+        $callback($firecrawl);
     }
 }
